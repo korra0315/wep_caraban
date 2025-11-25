@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String    @id @default(uuid())
+  email      String    @unique
+  password   String
+  name       String
+  role       String    // "HOST" | "GUEST"
+  trustScore Float     @default(5.0)
+  avatar     String?
+  createdAt  DateTime  @default(now())
+  
+  caravans   Caravan[]
+  bookings   Booking[]
+  reviews    Review[]  @relation("WrittenReviews")
+  receivedReviews Review[] @relation("ReceivedReviews")
+}
+
+model Caravan {
+  id          String    @id @default(uuid())
+  hostId      String
+  title       String
+  description String
+  location    String
+  pricePerDay Float
+  capacity    Int
+  status      String    @default("AVAILABLE") // "AVAILABLE" | "BOOKED" | "MAINTENANCE"
+  images      String    // JSON string for array of URLs
+  amenities   String    // JSON string for array of amenities
+  createdAt   DateTime  @default(now())
+
+  host        User      @relation(fields: [hostId], references: [id])
+  bookings    Booking[]
+}
+
+model Booking {
+  id          String    @id @default(uuid())
+  caravanId   String
+  guestId     String
+  startDate   DateTime
+  endDate     DateTime
+  totalPrice  Float
+  status      String    @default("PENDING") // "PENDING" | "CONFIRMED" | "REJECTED" | "CANCELLED"
+  createdAt   DateTime  @default(now())
+
+  caravan     Caravan   @relation(fields: [caravanId], references: [id])
+  guest       User      @relation(fields: [guestId], references: [id])
+  review      Review?
+}
+
+model Review {
+  id          String    @id @default(uuid())
+  bookingId   String    @unique
+  reviewerId  String
+  targetId    String    // Could be Caravan ID or User ID (for future) - currently Caravan Owner
+  rating      Int
+  comment     String
+  createdAt   DateTime  @default(now())
+
+  booking     Booking   @relation(fields: [bookingId], references: [id])
+  reviewer    User      @relation("WrittenReviews", fields: [reviewerId], references: [id])
+  target      User      @relation("ReceivedReviews", fields: [targetId], references: [id])
+}
