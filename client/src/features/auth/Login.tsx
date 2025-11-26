@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../../context/AuthContext';
 import { Caravan } from 'lucide-react';
 
 export default function Login() {
@@ -17,7 +17,7 @@ export default function Login() {
             await login(email, password);
             navigate('/');
         } catch (err) {
-            setError('Failed to login. Please check your credentials.');
+            setError('로그인에 실패했습니다. 정보를 확인해주세요.');
         }
     };
 
@@ -27,12 +27,12 @@ export default function Login() {
                 <div className="text-center">
                     <Caravan className="mx-auto h-12 w-12 text-primary-600" />
                     <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
-                        Sign in to your account
+                        로그인
                     </h2>
                     <p className="mt-2 text-sm text-gray-600">
-                        Or{' '}
+                        또는{' '}
                         <Link to="/signup" className="font-medium text-primary-600 hover:text-primary-500">
-                            create a new account
+                            새 계정 만들기
                         </Link>
                     </p>
                 </div>
@@ -40,7 +40,7 @@ export default function Login() {
                     <div className="rounded-md shadow-sm -space-y-px">
                         <div>
                             <label htmlFor="email-address" className="sr-only">
-                                Email address
+                                이메일 주소
                             </label>
                             <input
                                 id="email-address"
@@ -49,14 +49,14 @@ export default function Login() {
                                 autoComplete="email"
                                 required
                                 className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary-500 focus:border-primary-500 focus:z-10 sm:text-sm"
-                                placeholder="Email address (e.g., host@test.com)"
+                                placeholder="이메일 주소 (예: host@test.com)"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
                             />
                         </div>
                         <div>
                             <label htmlFor="password" className="sr-only">
-                                Password
+                                비밀번호
                             </label>
                             <input
                                 id="password"
@@ -65,7 +65,7 @@ export default function Login() {
                                 autoComplete="current-password"
                                 required
                                 className="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary-500 focus:border-primary-500 focus:z-10 sm:text-sm mt-2"
-                                placeholder="Password"
+                                placeholder="비밀번호"
                                 value={password}
                                 onChange={(e) => setPassword(e.target.value)}
                             />
@@ -81,7 +81,7 @@ export default function Login() {
                             type="submit"
                             className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
                         >
-                            Sign in
+                            로그인
                         </button>
                     </div>
 

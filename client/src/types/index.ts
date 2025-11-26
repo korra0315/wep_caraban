@@ -1,4 +1,4 @@
-export type UserRole = 'HOST' | 'GUEST';
+export type UserRole = 'HOST' | 'GUEST' | 'ADMIN';
 
 export interface User {
     id: string;
@@ -7,6 +7,8 @@ export interface User {
     role: UserRole;
     trustScore: number;
     avatar?: string;
+    isVerified?: boolean;
+    phone?: string;
 }
 
 export interface Caravan {
@@ -20,6 +22,10 @@ export interface Caravan {
     status: 'AVAILABLE' | 'BOOKED' | 'MAINTENANCE';
     images: string[];
     amenities: string[];
+    averageRating?: number;
+    reviewCount?: number;
+    reviews?: Review[];
+    bookings?: { startDate: string; endDate: string }[];
 }
 
 export interface Booking {
@@ -40,6 +46,15 @@ export interface Review {
     targetId: string;
     rating: number;
     comment: string;
+    reply?: string;
+    replyCreatedAt?: string;
     createdAt: string;
-    reviewerName: string;
+    reviewerName?: string;
+}
+
+export interface Notice {
+    id: string;
+    title: string;
+    content: string;
+    createdAt: string;
 }

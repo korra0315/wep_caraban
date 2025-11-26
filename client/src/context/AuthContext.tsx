@@ -6,8 +6,9 @@ interface AuthContextType {
     user: User | null;
     isLoading: boolean;
     login: (email: string, password?: string) => Promise<void>;
-    signup: (user: Omit<User, 'id' | 'trustScore'> & { password?: string }) => Promise<void>;
+    signup: (user: Omit<User, 'id' | 'trustScore'> & { password?: string; isVerified?: boolean; phone?: string }) => Promise<void>;
     logout: () => void;
+    updateUser: (user: User) => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -35,7 +36,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
     };
 
-    const signup = async (userData: Omit<User, 'id' | 'trustScore'> & { password?: string }) => {
+    const signup = async (userData: Omit<User, 'id' | 'trustScore'> & { password?: string; isVerified?: boolean; phone?: string }) => {
         setIsLoading(true);
         try {
             const user = await api.signup(userData);
@@ -51,8 +52,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         localStorage.removeItem('caravan_user');
     };
 
+    const updateUser = (updatedUser: User) => {
+        setUser(updatedUser);
+        localStorage.setItem('caravan_user', JSON.stringify(updatedUser));
+    };
+
     return (
-        <AuthContext.Provider value={{ user, isLoading, login, signup, logout }}>
+        <AuthContext.Provider value={{ user, isLoading, login, signup, logout, updateUser }}>
             {children}
         </AuthContext.Provider>
     );
